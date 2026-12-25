@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>按钮特效演示 · 16 种任选</title>
+<title>按钮特效演示 · 26 种特效 + 10 种互动动画 + 10 种音效</title>
 <!--
   按钮特效演示页（给 Han 挑选）
   特效原理来源：ui_design_elements 技能（React Bits/Aceternity 仅借鉴原理原创实现；
@@ -191,13 +191,86 @@ h1{font-size:var(--fs-title);font-weight:700;letter-spacing:-.02em;line-height:1
   .b-jelly.boing{animation:none!important}
   .island,.toast{transition:opacity .2s linear}
 }
+
+/* ===== 新增 17-26 特效 / 27-36 互动动画 / 音效区 ===== */
+.sec-title{margin:36px 0 6px;font-size:24px;font-weight:700}
+.sec-lead{color:var(--ink2);font-size:var(--fs-sm)}
+.soundbar{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.soundbar .lbl{font-size:var(--fs-sm);color:var(--ink2)}
+/* 17 极光描边 */
+.b-aurora{background:rgba(10,14,18,.7);color:#fff;border:2px solid transparent;
+ background-image:linear-gradient(rgba(10,14,18,.85),rgba(10,14,18,.85)),linear-gradient(120deg,#37f2c8,#4da3ff,#b45cff,#37f2c8);
+ background-origin:border-box;background-clip:padding-box,border-box;background-size:100% 100%,300% 100%;
+ animation:aurora 4s linear infinite}
+@keyframes aurora{to{background-position:0 0,300% 0}}
+/* 18 液态金属 */
+.b-metal{color:#222;background:linear-gradient(160deg,#f8fafc,#aeb9c6 35%,#eef2f7 52%,#7d8a9c 72%,#dbe3ec);
+ box-shadow:inset 0 1px 0 #fff,inset 0 -2px 6px rgba(0,0,0,.25),0 10px 24px rgba(0,0,0,.35)}
+.b-metal:active{transform:translateY(2px)}
+/* 19 彩虹糖果 */
+.b-candy{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35);
+ background:linear-gradient(90deg,#ff5f8f,#ffb84d,#3ddc84,#4da3ff,#b45cff,#ff5f8f);background-size:300% 100%;
+ animation:flowmove 4s linear infinite;box-shadow:0 8px 22px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.6)}
+/* 20 像素复古 */
+.b-pixel{border-radius:6px;color:#0f380f;background:#9bbc0f;border:3px solid #0f380f;
+ box-shadow:4px 4px 0 #0f380f;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px}
+.b-pixel:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #0f380f}
+/* 21 雾面磨砂 */
+.b-frost{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);
+ backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);
+ box-shadow:inset 0 0 24px rgba(255,255,255,.18)}
+/* 22 金箔闪烁 */
+.b-gold{color:#3a2a00;background:linear-gradient(115deg,#8a6508,#f6d365 30%,#fff3b0 48%,#d4af37 65%,#8a6508);
+ background-size:260% 100%;animation:flowmove 3.4s ease-in-out infinite alternate;
+ box-shadow:0 10px 26px rgba(212,175,55,.35)}
+/* 23 深海发光 */
+.b-deep{color:#bffcff;background:radial-gradient(120% 160% at 50% 0%,#1b6f8f,#062a3d 70%);
+ border:1px solid rgba(120,240,255,.55);box-shadow:0 0 18px rgba(64,200,255,.45),inset 0 -8px 18px rgba(0,0,0,.45)}
+/* 24 彩色错位阴影 */
+.b-offset{background:#fff;color:#141414;border:2px solid #141414;border-radius:14px;
+ box-shadow:5px 5px 0 var(--c1),10px 10px 0 var(--c2);transition:transform .15s,box-shadow .15s}
+.b-offset:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--c1),5px 5px 0 var(--c2)}
+/* 25 立体厚边按压 */
+.b-3dpress{background:var(--c1);color:#171106;box-shadow:0 7px 0 #9a5a24,0 12px 22px rgba(0,0,0,.35);
+ transition:transform .1s,box-shadow .1s}
+.b-3dpress:active{transform:translateY(6px);box-shadow:0 1px 0 #9a5a24,0 4px 10px rgba(0,0,0,.3)}
+/* 26 呼吸光晕 */
+.b-breath{background:var(--c2);color:#fff;animation:breath 2.2s ease-in-out infinite}
+@keyframes breath{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.0),0 0 10px var(--c2)}50%{box-shadow:0 0 0 7px rgba(255,255,255,.14),0 0 30px var(--c2)}}
+/* 27-36 互动动画基础钮 */
+.b-anim{background:linear-gradient(145deg,var(--c2),var(--c3));color:var(--c0);border:1px solid var(--line);overflow:hidden}
+.b-anim .ic{display:inline-block;margin-right:6px}
+.anim-flip.play{animation:aflip .7s var(--ease)}
+@keyframes aflip{0%{transform:perspective(600px) rotateX(0)}50%{transform:perspective(600px) rotateX(88deg) scale(.96)}100%{transform:perspective(600px) rotateX(0)}}
+.anim-shake.play{animation:ashake .5s ease}
+@keyframes ashake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.anim-jump.play{animation:ajump .65s cubic-bezier(.34,1.56,.64,1)}
+@keyframes ajump{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-16px) scale(1.05)}65%{transform:translateY(2px) scale(.97)}100%{transform:none}}
+.anim-spin .ic{transition:transform .6s var(--ease)}
+.anim-spin.play .ic{transform:rotate(360deg)}
+.anim-stretch.play{animation:astretch .6s ease}
+@keyframes astretch{0%{transform:scale(1,1)}35%{transform:scale(1.18,.82)}65%{transform:scale(.94,1.08)}100%{transform:scale(1,1)}}
+.anim-heart.play{animation:aheart .8s ease}
+@keyframes aheart{0%,100%{transform:scale(1)}18%{transform:scale(1.14)}36%{transform:scale(1)}54%{transform:scale(1.1)}72%{transform:scale(1)}}
+.anim-arrow .arr{display:inline-block;margin-left:6px;transition:transform .3s var(--ease)}
+.anim-arrow:hover .arr,.anim-arrow:active .arr{transform:translateX(7px)}
+.anim-progress::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--c1);border-radius:99px}
+.anim-progress.holding::after{width:100%;transition:width 1s linear}
+.anim-check .ck{display:inline-block;opacity:0;transform:scale(.4);transition:.35s cubic-bezier(.34,1.8,.64,1);margin-left:6px}
+.anim-check.done{background:var(--c2);color:#fff}
+.anim-check.done .ck{opacity:1;transform:scale(1.25)}
+.anim-drag{touch-action:none;cursor:grab}
+.anim-drag:active{cursor:grabbing}
+.b-sound{background:rgba(10,14,18,.65);border:1px solid var(--line);color:var(--c0)}
+.b-sound.playing{border-color:var(--c1);box-shadow:0 0 18px var(--c1)}
+@media (prefers-reduced-motion:reduce){.b-aurora,.b-candy,.b-gold,.b-breath{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="island" id="island" role="status" aria-live="polite"><span>✦</span><span id="islandText"></span></div>
 <main class="wrap">
   <h1>按钮特效演示</h1>
-  <p class="lead">16 种按钮特效，每种都能真点。看中哪种，记下编号告诉我，我把它装进你的 app（晓寒词典、夏种财务、晓寒修图都行），颜色会跟随 app 主题。背景是刚复刻的胶片流水渐变，可以换配色看按钮在不同底色下的效果。</p>
+  <p class="lead">26 种按钮特效（1–16 原有，17–26 新增）+ 10 种互动动画（27–36）+ 10 种按钮音效（S1–S10），每种都能真点、真听。可以组合选，比如「19 号特效 + 32 号动画 + S5 音效装到晓寒工具箱」。颜色跟随 app 主题，按钮等分对称。</p>
 
   <div class="switcher">
     <span class="lbl" id="palLbl">背景配色</span>
@@ -211,6 +284,28 @@ h1{font-size:var(--fs-title);font-weight:700;letter-spacing:-.02em;line-height:1
 
   <section class="grid" id="grid" aria-label="按钮特效列表"></section>
 
+
+  <div class="soundbar">
+    <span class="lbl">按钮音效（点任意按钮都会响）</span>
+    <div class="seg" role="group" aria-label="音效开关">
+      <button type="button" id="soundOn" aria-pressed="true">音效开</button>
+      <button type="button" id="soundOff" aria-pressed="false">静音</button>
+    </div>
+    <span class="lbl" id="curSound">当前：S1 清脆点击</span>
+  </div>
+
+  <h2 class="sec-title">新增特效 17–26 号</h2>
+  <p class="sec-lead">2026-12-26 新增 10 种，编号续排，可与下面动画、音效组合。</p>
+  <section class="grid" id="grid2" aria-label="新增按钮特效列表"></section>
+
+  <h2 class="sec-title">互动动画 27–36 号</h2>
+  <p class="sec-lead">新增 10 种点击/长按/拖拽互动动画。长按 34 号、拖动 36 号试试。</p>
+  <section class="grid" id="grid3" aria-label="按钮互动动画列表"></section>
+
+  <h2 class="sec-title">按钮音效 S1–S10</h2>
+  <p class="sec-lead">点「试听」播放，并设为全页按钮音效。音效为网页实时合成，无需音频文件，装进 app 也一样。</p>
+  <section class="grid" id="gridSound" aria-label="按钮音效列表"></section>
+
   <section class="howto">
     <h2>选中后怎么用到你的 app 里</h2>
     <p>这些特效都是原生 CSS/JS，不依赖框架，单文件 HTML 直接能嵌，安卓端也有对应实现方式。</p>
@@ -219,6 +314,7 @@ h1{font-size:var(--fs-title);font-weight:700;letter-spacing:-.02em;line-height:1
       <li>颜色走主题变量，换配色、换水晶主题不用改特效代码。</li>
       <li>低端机可降级：粒子、流光这类可关，系统开了「减少动态效果」会自动停动画。</li>
       <li>想要组合也可以，比如流光边框加扫光、玻璃拟态加磁吸。</li>
+      <li>新组合选法：特效编号 + 动画编号 + 音效编号，如「19+32+S5 装到晓寒工具箱主按钮」。</li>
     </ul>
   </section>
 </main>
@@ -808,6 +904,135 @@ function bindFx(btn, ef){
     btn.addEventListener('click', function(){ showIsland('保存成功 · 这是 16 号灵动岛'); });
   }
 }
+})();
+</script>
+
+<script>
+(function(){
+'use strict';
+/* ===== 音效引擎：WebAudio 实时合成 S1-S10 ===== */
+var AC=null, soundEnabled=true, curSound='S1';
+var SOUNDS=[
+ {id:'S1',name:'清脆点击',desc:'短促清脆，通用点击。',notes:[[880,0,.07,'sine',.25]]},
+ {id:'S2',name:'木鱼敲击',desc:'圆润木质声，适合确认。',notes:[[420,0,.12,'triangle',.4],[840,0,.05,'sine',.12]]},
+ {id:'S3',name:'水滴声',desc:'叮咚水滴，轻柔。',notes:[[1200,0,.16,'sine',.22],[700,.05,.18,'sine',.15]]},
+ {id:'S4',name:'小铃铛',desc:'清亮铃声，适合提醒。',notes:[[1568,0,.35,'sine',.2],[2093,0,.28,'sine',.12]]},
+ {id:'S5',name:'成功三音',desc:'上行三音，保存/答对。',notes:[[659,0,.12,'sine',.25],[784,.09,.12,'sine',.25],[1047,.18,.22,'sine',.28]]},
+ {id:'S6',name:'失败低音',desc:'下行低音，错误提示。',notes:[[330,0,.16,'triangle',.3],[220,.13,.24,'triangle',.3]]},
+ {id:'S7',name:'泡泡弹出',desc:'啵的一声，弹窗出现。',notes:[[500,0,.1,'sine',.3],[950,.05,.12,'sine',.22]]},
+ {id:'S8',name:'机械键盘',desc:'咔哒机械感，工具类 app。',notes:[[180,0,.04,'square',.18],[2400,0,.025,'square',.06]]},
+ {id:'S9',name:'金币声',desc:'叮铃金币，奖励/领奖。',notes:[[1319,0,.1,'square',.12],[1760,.07,.28,'square',.12]]},
+ {id:'S10',name:'激光扫过',desc:'科幻下滑音，科技感。',notes:[[1600,0,.22,'sawtooth',.12,'slide',300]]}
+];
+function ctx(){ if(!AC){ var A=window.AudioContext||window.webkitAudioContext; if(A) AC=new A(); } if(AC&&AC.state==='suspended') AC.resume(); return AC; }
+function playSound(id){
+  if(!soundEnabled) return;
+  var s=SOUNDS.filter(function(x){return x.id===id})[0]||SOUNDS[0], ac=ctx(); if(!ac) return;
+  var t0=ac.currentTime+0.01;
+  s.notes.forEach(function(n){
+    var o=ac.createOscillator(), g=ac.createGain();
+    o.type=n[3]; o.frequency.setValueAtTime(n[0],t0+n[1]);
+    if(n[5]==='slide') o.frequency.exponentialRampToValueAtTime(n[6],t0+n[1]+n[2]);
+    g.gain.setValueAtTime(0.0001,t0+n[1]);
+    g.gain.exponentialRampToValueAtTime(n[4],t0+n[1]+0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+n[1]+n[2]);
+    o.connect(g); g.connect(ac.destination); o.start(t0+n[1]); o.stop(t0+n[1]+n[2]+0.05);
+  });
+}
+var curEl=document.getElementById('curSound');
+function setSound(id,name){ curSound=id; if(curEl) curEl.textContent='当前：'+id+' '+name; }
+var onB=document.getElementById('soundOn'), offB=document.getElementById('soundOff');
+function setEnabled(v){ soundEnabled=v; onB.setAttribute('aria-pressed',v?'true':'false'); offB.setAttribute('aria-pressed',v?'false':'true'); if(v) playSound(curSound); }
+onB.addEventListener('click',function(){setEnabled(true)});
+offB.addEventListener('click',function(){setEnabled(false)});
+
+var toastEl=document.getElementById('toast'),tt=null;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('show')},2000)}
+
+function cell(no,name,desc,btn){
+  var c=document.createElement('article');c.className='cell';
+  var h=document.createElement('h2');var s=document.createElement('span');s.className='no';s.textContent=no;
+  h.appendChild(s);h.appendChild(document.createTextNode(name));
+  var p=document.createElement('p');p.textContent=desc;
+  var st=document.createElement('div');st.className='stage';st.appendChild(btn);
+  var cnt=document.createElement('div');cnt.className='count';cnt.textContent='还没点过';st.appendChild(cnt);
+  c.appendChild(h);c.appendChild(p);c.appendChild(st);
+  var n=0;btn.addEventListener('click',function(){n++;cnt.textContent='已点 '+n+' 次';});
+  return c;
+}
+function mkBtn(cls,label){var b=document.createElement('button');b.type='button';b.className='btn '+cls;b.innerHTML=label;return b;}
+
+var NEWFX=[
+ ['极光描边','彩色极光沿边框流动，深色界面最出彩。','b-aurora','极光按钮'],
+ ['液态金属','银色金属光泽，冷峻高级。','b-metal','金属按钮'],
+ ['彩虹糖果','彩虹渐变流动，活泼醒目。','b-candy','糖果按钮'],
+ ['像素复古','像素方块+硬阴影，游戏感。','b-pixel','像素按钮'],
+ ['雾面磨砂','雾面毛玻璃，柔和通透。','b-frost','磨砂按钮'],
+ ['金箔闪烁','金色流光，会员/奖励专用。','b-gold','金箔按钮'],
+ ['深海发光','深蓝发光，夜晚模式好看。','b-deep','深海按钮'],
+ ['彩色错位阴影','双层彩色硬阴影，潮流海报风。','b-offset','错位按钮'],
+ ['立体厚边按压','厚边立体，按下真下沉。','b-3dpress','按压按钮'],
+ ['呼吸光晕','光晕一呼一吸，引导点击。','b-breath','呼吸按钮']
+];
+var g2=document.getElementById('grid2');
+NEWFX.forEach(function(f,i){
+  var no=17+i,b=mkBtn(f[2],f[3]);
+  b.addEventListener('click',function(){toast('这是 '+no+' 号「'+f[0]+'」，可组合动画+音效')});
+  g2.appendChild(cell(no+' 号',f[0],f[1],b));
+});
+
+var ANIMS=[
+ ['翻转切换','点击整钮翻转，像翻牌。','anim-flip','翻转按钮'],
+ ['摇晃拒绝','左右摇晃，密码错误/拒绝时用。','anim-shake','摇晃按钮'],
+ ['弹跳跳跃','点击跳起来再落回。','anim-jump','跳跃按钮'],
+ ['图标旋转','图标转一圈，刷新/同步。','anim-spin','<span class="ic">↻</span>旋转按钮'],
+ ['拉伸变形','横拉竖压，果冻拉伸感。','anim-stretch','拉伸按钮'],
+ ['心跳脉冲','双跳心跳，收藏/点赞。','anim-heart','心跳按钮'],
+ ['箭头滑入','悬停/按下箭头右滑，下一步。','anim-arrow','下一步<span class="arr">→</span>'],
+ ['长按进度','按住 1 秒进度填满，防误触确认。','anim-progress','长按确认'],
+ ['成功对勾','点击变绿出对勾，保存成功。','anim-check','保存<span class="ck">✓</span>'],
+ ['拖拽回弹','拖着走，松手弹回原位。','anim-drag','拖我试试']
+];
+var g3=document.getElementById('grid3');
+ANIMS.forEach(function(a,i){
+  var no=27+i,b=mkBtn('b-anim '+a[2],a[3]);
+  if(a[2]==='anim-progress'){
+    var timer=null;
+    b.addEventListener('pointerdown',function(){b.classList.add('holding');timer=setTimeout(function(){toast(no+' 号长按确认完成');playSound('S5')},1000)});
+    ['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,function(){b.classList.remove('holding');clearTimeout(timer)})});
+  } else if(a[2]==='anim-drag'){
+    var sx=0,sy=0,dx=0,dy=0,drag=false;
+    b.addEventListener('pointerdown',function(e){drag=true;sx=e.clientX-dx;sy=e.clientY-dy;b.setPointerCapture(e.pointerId);b.style.transition='none'});
+    b.addEventListener('pointermove',function(e){if(!drag)return;dx=e.clientX-sx;dy=e.clientY-sy;b.style.transform='translate('+dx+'px,'+dy+'px)'});
+    ['pointerup','pointercancel'].forEach(function(ev){b.addEventListener(ev,function(){drag=false;dx=0;dy=0;b.style.transition='transform .5s cubic-bezier(.34,1.8,.64,1)';b.style.transform='translate(0,0)'})});
+  } else if(a[2]==='anim-check'){
+    b.addEventListener('click',function(){b.classList.toggle('done');toast(no+' 号「'+a[0]+'」')});
+  } else if(a[2]==='anim-arrow'){
+    b.addEventListener('click',function(){toast(no+' 号「'+a[0]+'」')});
+  } else {
+    b.addEventListener('click',function(){b.classList.remove('play');void b.offsetWidth;b.classList.add('play');toast(no+' 号「'+a[0]+'」')});
+  }
+  g3.appendChild(cell(no+' 号',a[0],a[1],b));
+});
+
+var gs=document.getElementById('gridSound');
+SOUNDS.forEach(function(s){
+  var b=mkBtn('b-sound','🔊 试听 '+s.id);
+  b.addEventListener('click',function(){
+    setSound(s.id,s.name); soundEnabled=true;
+    onB.setAttribute('aria-pressed','true');offB.setAttribute('aria-pressed','false');
+    playSound(s.id);
+    b.classList.add('playing');setTimeout(function(){b.classList.remove('playing')},600);
+    toast(s.id+'「'+s.name+'」已设为全页按钮音效');
+  });
+  gs.appendChild(cell(s.id,s.name,s.desc,b));
+});
+
+/* 全页按钮点击音效（音效试听钮已自带，避免双响） */
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('button.btn');
+  if(b&&!b.classList.contains('b-sound')) playSound(curSound);
+},true);
 })();
 </script>
 </body>
